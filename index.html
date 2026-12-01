@@ -384,9 +384,9 @@
                 return;
             }
             try {
-                sessionStorage.setItem('divjotedu_return_to_url', url);
-                sessionStorage.setItem('divjotedu_return_to_title', title);
-                sessionStorage.setItem('divjotedu_pending_key_group', group);
+                localStorage.setItem('divjotedu_return_to_url', url);
+                localStorage.setItem('divjotedu_return_to_title', title);
+                localStorage.setItem('divjotedu_pending_key_group', group);
             } catch (error) {}
             window.location.href = group === 'pw' ? PW_GATE_URL : NT_GATE_URL;
         }
@@ -422,23 +422,23 @@
             let pendingGroup = '';
 
             try {
-                pendingUrl = sessionStorage.getItem('divjotedu_return_to_url') || '';
-                pendingTitle = sessionStorage.getItem('divjotedu_return_to_title') || pendingTitle;
-                pendingGroup = sessionStorage.getItem('divjotedu_pending_key_group') || '';
+                pendingUrl = localStorage.getItem('divjotedu_return_to_url') || '';
+                pendingTitle = localStorage.getItem('divjotedu_return_to_title') || pendingTitle;
+                pendingGroup = localStorage.getItem('divjotedu_pending_key_group') || '';
                 // Backward compatibility with the older NT-only pending launch.
-                if (!pendingUrl && sessionStorage.getItem('divjotedu_return_to_nt') === '1') {
+                if (!pendingUrl && localStorage.getItem('divjotedu_return_to_nt') === '1') {
                     pendingUrl = 'https://eduvibe-nt.pages.dev/';
                     pendingTitle = 'Next Toppers';
                     pendingGroup = 'nt';
-                    sessionStorage.removeItem('divjotedu_return_to_nt');
+                    localStorage.removeItem('divjotedu_return_to_nt');
                 }
             } catch (error) {}
 
             if (params.get('unlocked') === '1' && pendingUrl && (pendingGroup === 'nt' || pendingGroup === 'pw') && hasAccess(pendingGroup)) {
                 try {
-                    sessionStorage.removeItem('divjotedu_return_to_url');
-                    sessionStorage.removeItem('divjotedu_return_to_title');
-                    sessionStorage.removeItem('divjotedu_pending_key_group');
+                    localStorage.removeItem('divjotedu_return_to_url');
+                    localStorage.removeItem('divjotedu_return_to_title');
+                    localStorage.removeItem('divjotedu_pending_key_group');
                 } catch (error) {}
                 history.replaceState({}, '', window.location.pathname);
                 launchPlatform(pendingUrl, pendingTitle);
