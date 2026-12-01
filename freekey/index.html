@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Returning to DIVJOTEDU</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #fff7ed; color: #431407; font-family: system-ui, sans-serif; }
+    .card { text-align: center; background: white; padding: 32px; border-radius: 20px; box-shadow: 0 10px 35px #43140712; max-width: 420px; margin: 20px; }
+    .loader { width: 28px; height: 28px; margin: 18px auto; border: 3px solid #fed7aa; border-top-color: #ea580c; border-radius: 50%; animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    a { color: #ea580c; }
+  </style>
+  <script>
+    (() => {
+      // PW return page: activate only the shared 24-hour PW access group.
+      try {
+        const pendingGroup = sessionStorage.getItem('divjotedu_pending_key_group');
+        if (pendingGroup !== 'pw') {
+          window.location.replace('../');
+          return;
+        }
+        localStorage.setItem('divjotedu_pw_access_expiry', String(Date.now() + 24 * 60 * 60 * 1000));
+      } catch (error) {}
+      window.location.replace('../?unlocked=1');
+    })();
+  </script>
+</head>
+<body>
+  <main class="card">
+    <h2>Returning to DIVJOTEDU</h2>
+    <div class="loader"></div>
+    <p>Activating your PW access…</p>
+    <p>If you are not redirected, <a href="../?unlocked=1">Continue here</a>.</p>
+  </main>
+</body>
+</html>
