@@ -18,7 +18,7 @@
       // This records a 24-hour visit-based unlock for the selected group.
       // It does not independently verify that an external ad/short-link task was completed.
       try {
-        const pendingGroup = sessionStorage.getItem('divjotedu_pending_key_group');
+        const pendingGroup = localStorage.getItem('divjotedu_pending_key_group');
         if (pendingGroup !== 'nt') {
           window.location.replace('../');
           return;
