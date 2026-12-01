@@ -170,7 +170,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 w-full">
 
                 <!-- EXISTING NEXT TOPPERS CARD -->
-                <div onclick="openPlatform('https://eduvibe-nt.pages.dev/', 'Next Toppers')"
+                <div onclick="openPlatform('https://eduvibe-nt.pages.dev/', 'Next Toppers', 'nt')"
                     class="glass-card resource-card p-6 rounded-3xl shadow-sm cursor-pointer border border-slate-200/80 group relative overflow-hidden flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-5">
@@ -181,8 +181,8 @@
                         <p class="text-slate-500 text-sm leading-relaxed mb-4">Access Next Toppers batches and study materials.</p>
                         <div class="mb-5 rounded-2xl border border-blue-100 bg-blue-50/70 px-4 py-3">
                             <div class="flex items-center justify-between gap-3">
-                                <span id="access-timer-label" class="text-xs font-semibold text-slate-600">Key Access</span>
-                                <span id="access-timer" class="text-sm font-bold tabular-nums text-blue-700">Generate a key to activate</span>
+                                <span class="text-xs font-semibold text-slate-600">NT Key Access</span>
+                                <span data-access-timer="nt" class="text-sm font-bold tabular-nums text-blue-700">Generate a key to activate</span>
                             </div>
                         </div>
                     </div>
@@ -190,7 +190,7 @@
                 </div>
 
                 <!-- NEW NEXT TOPPERS CARD -->
-                <div onclick="openPlatform('https://nt.studyace.in/', 'Next Toppers')"
+                <div onclick="openPlatform('https://nt.studyace.in/', 'Next Toppers', 'nt')"
                     class="glass-card resource-card p-6 rounded-3xl shadow-sm cursor-pointer border border-slate-200/80 group relative overflow-hidden flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-5">
@@ -199,30 +199,33 @@
                         </div>
                         <h3 class="text-xl font-bold text-slate-900 mb-2">Next Toppers</h3>
                         <p class="text-slate-500 text-sm leading-relaxed mb-4">Open the additional Next Toppers learning platform.</p>
+                        <div class="mb-5 rounded-2xl border border-blue-100 bg-blue-50/70 px-4 py-3"><div class="flex items-center justify-between gap-3"><span class="text-xs font-semibold text-slate-600">NT Key Access</span><span data-access-timer="nt" class="text-sm font-bold tabular-nums text-blue-700">Generate a key to activate</span></div></div>
                     </div>
                     <div class="flex items-center text-blue-600 font-semibold text-sm"><span>Launch Platform</span><i class="fa-solid fa-arrow-right ml-2 text-xs"></i></div>
                 </div>
 
                 <!-- PW CARD 1 -->
-                <div onclick="openPlatform('https://lumorafah.vercel.app/', 'PW')"
+                <div onclick="openPlatform('https://lumorafah.vercel.app/', 'PW', 'pw')"
                     class="glass-card resource-card p-6 rounded-3xl shadow-sm cursor-pointer border border-slate-200/80 group relative overflow-hidden flex flex-col justify-between">
                     <div>
                         <div class="w-[68px] h-[68px] rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mb-5"><i class="fa-solid fa-book-open text-3xl"></i></div>
                         <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-100">New</span>
                         <h3 class="text-xl font-bold text-slate-900 mt-4 mb-2">Physics Wallah</h3>
                         <p class="text-slate-500 text-sm leading-relaxed mb-4">Access the first PW learning platform.</p>
+                        <div class="mb-5 rounded-2xl border border-orange-100 bg-orange-50/70 px-4 py-3"><div class="flex items-center justify-between gap-3"><span class="text-xs font-semibold text-slate-600">PW Key Access</span><span data-access-timer="pw" class="text-sm font-bold tabular-nums text-orange-700">Generate a key to activate</span></div></div>
                     </div>
                     <div class="flex items-center text-blue-600 font-semibold text-sm"><span>Launch Platform</span><i class="fa-solid fa-arrow-right ml-2 text-xs"></i></div>
                 </div>
 
                 <!-- PW CARD 2 -->
-                <div onclick="openPlatform('https://pw.lrnt.ccwu.cc/', 'PW')"
+                <div onclick="openPlatform('https://pw.lrnt.ccwu.cc/', 'PW', 'pw')"
                     class="glass-card resource-card p-6 rounded-3xl shadow-sm cursor-pointer border border-slate-200/80 group relative overflow-hidden flex flex-col justify-between">
                     <div>
                         <div class="w-[68px] h-[68px] rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mb-5"><i class="fa-solid fa-graduation-cap text-3xl"></i></div>
                         <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-100">New</span>
                         <h3 class="text-xl font-bold text-slate-900 mt-4 mb-2">Physics Wallah</h3>
                         <p class="text-slate-500 text-sm leading-relaxed mb-4">Access the second PW learning platform.</p>
+                        <div class="mb-5 rounded-2xl border border-orange-100 bg-orange-50/70 px-4 py-3"><div class="flex items-center justify-between gap-3"><span class="text-xs font-semibold text-slate-600">PW Key Access</span><span data-access-timer="pw" class="text-sm font-bold tabular-nums text-orange-700">Generate a key to activate</span></div></div>
                     </div>
                     <div class="flex items-center text-blue-600 font-semibold text-sm"><span>Launch Platform</span><i class="fa-solid fa-arrow-right ml-2 text-xs"></i></div>
                 </div>
@@ -316,91 +319,71 @@
     <script>
 
         const VP_GATE_URL = "https://arolinks.com/Wzufos";
-        const ACCESS_KEY = "divjotedu_access_expiry";
+        const ACCESS_KEYS = {
+            nt: "divjotedu_nt_access_expiry",
+            pw: "divjotedu_pw_access_expiry"
+        };
+        const LEGACY_ACCESS_KEY = "divjotedu_access_expiry";
+        const ACCESS_DURATION = 24 * 60 * 60 * 1000;
 
 
         // SCREEN NAVIGATION
         function showScreen(screenId) {
-
-            document.querySelectorAll('.screen').forEach(screen => {
-                screen.classList.remove('active');
-            });
-
+            document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
             document.getElementById(screenId).classList.add('active');
-
             window.scrollTo(0, 0);
         }
 
+        function goToWelcome() { showScreen('welcome-screen'); }
+        function handleStartStudying() { showScreen('platform-screen'); }
 
-        function goToWelcome() {
-            showScreen('welcome-screen');
-        }
-
-
-        function handleStartStudying() {
-            showScreen('platform-screen');
-        }
-
-
-        // CHECK 24-HOUR ACCESS
-        function hasAccess() {
-
+        // Read the expiry for one platform group (NT or PW).
+        function getAccessExpiry(group) {
             try {
-
-                const expiry = Number(localStorage.getItem(ACCESS_KEY));
-
-                return Number.isFinite(expiry) && expiry > Date.now();
-
+                let expiry = Number(localStorage.getItem(ACCESS_KEYS[group]));
+                // Keep an existing legacy key valid for the NT group only.
+                if (group === 'nt' && (!Number.isFinite(expiry) || expiry <= 0)) {
+                    const legacyExpiry = Number(localStorage.getItem(LEGACY_ACCESS_KEY));
+                    if (Number.isFinite(legacyExpiry) && legacyExpiry > Date.now()) {
+                        localStorage.setItem(ACCESS_KEYS.nt, String(legacyExpiry));
+                        expiry = legacyExpiry;
+                    }
+                }
+                return Number.isFinite(expiry) ? expiry : 0;
             } catch (error) {
-
-                return false;
-
+                return 0;
             }
         }
 
-
-        // KEY EXPIRY COUNTDOWN (uses the same expiry timestamp as the access gate)
-        function updateAccessTimer() {
-            const timer = document.getElementById('access-timer');
-            const label = document.getElementById('access-timer-label');
-
-            if (!timer || !label) return;
-
-            let expiry = 0;
-
-            try {
-                expiry = Number(localStorage.getItem(ACCESS_KEY));
-            } catch (error) {}
-
-            const remaining = expiry - Date.now();
-
-            if (!Number.isFinite(expiry) || expiry <= 0) {
-                label.textContent = 'Key Access';
-                timer.textContent = 'Generate a key to activate';
-                timer.className = 'text-xs sm:text-sm font-semibold text-slate-500';
-                return;
-            }
-
-            if (remaining <= 0) {
-                label.textContent = 'Key Status';
-                timer.textContent = 'Access expired — generate a new key';
-                timer.className = 'text-xs sm:text-sm font-bold text-red-600';
-                return;
-            }
-
-            const totalSeconds = Math.floor(remaining / 1000);
-            const hours = Math.floor(totalSeconds / 3600);
-            const minutes = Math.floor((totalSeconds % 3600) / 60);
-            const seconds = totalSeconds % 60;
-
-            label.textContent = 'Key expires in';
-            timer.textContent = [hours, minutes, seconds]
-                .map(value => String(value).padStart(2, '0'))
-                .join(':');
-            timer.className = 'text-sm font-bold tabular-nums text-blue-700';
+        function hasAccess(group) {
+            return getAccessExpiry(group) > Date.now();
         }
 
-        // OPEN THE SELECTED PLATFORM (all cards share the same access gate)
+        // Update every card timer. Both cards in a group display the same countdown.
+        function updateAccessTimers() {
+            document.querySelectorAll('[data-access-timer]').forEach(timer => {
+                const group = timer.getAttribute('data-access-timer');
+                const expiry = getAccessExpiry(group);
+                const remaining = expiry - Date.now();
+
+                if (!expiry) {
+                    timer.textContent = 'Generate a key to activate';
+                    timer.className = 'text-sm font-semibold text-slate-500';
+                } else if (remaining <= 0) {
+                    timer.textContent = 'Access expired — generate a new key';
+                    timer.className = 'text-xs sm:text-sm font-bold text-red-600';
+                } else {
+                    const totalSeconds = Math.floor(remaining / 1000);
+                    const hours = Math.floor(totalSeconds / 3600);
+                    const minutes = Math.floor((totalSeconds % 3600) / 60);
+                    const seconds = totalSeconds % 60;
+                    timer.textContent = [hours, minutes, seconds]
+                        .map(value => String(value).padStart(2, '0')).join(':');
+                    timer.className = 'text-sm font-bold tabular-nums ' + (group === 'pw' ? 'text-orange-700' : 'text-blue-700');
+                }
+            });
+        }
+
         function launchPlatform(url, title) {
             showScreen('viewer-screen');
             const iframe = document.getElementById('content-iframe');
@@ -409,19 +392,19 @@
             if (heading) heading.textContent = title + ' Session';
         }
 
-        // ACCESS GATE — currently keeps the existing gate URL for every card
-        function openPlatform(url, title) {
-            if (hasAccess()) {
+        // NT cards share one key; PW cards share another. Both groups use the same Vplink route.
+        function openPlatform(url, title, group) {
+            if (hasAccess(group)) {
                 launchPlatform(url, title);
                 return;
             }
             try {
                 sessionStorage.setItem('divjotedu_return_to_url', url);
                 sessionStorage.setItem('divjotedu_return_to_title', title);
+                sessionStorage.setItem('divjotedu_pending_key_group', group);
             } catch (error) {}
             window.location.href = VP_GATE_URL;
         }
-
 
         // BACK BUTTON
         function backToPlatform() {
@@ -445,35 +428,36 @@
 
         // HANDLE RETURN FROM KEYFREE
         window.addEventListener('DOMContentLoaded', function() {
-
-            updateAccessTimer();
-            setInterval(updateAccessTimer, 1000);
+            updateAccessTimers();
+            setInterval(updateAccessTimers, 1000);
 
             const params = new URLSearchParams(window.location.search);
-
             let pendingUrl = '';
             let pendingTitle = 'Learning Platform';
+            let pendingGroup = '';
 
             try {
                 pendingUrl = sessionStorage.getItem('divjotedu_return_to_url') || '';
                 pendingTitle = sessionStorage.getItem('divjotedu_return_to_title') || pendingTitle;
-                // Backward compatibility with an older pending Next Toppers launch.
+                pendingGroup = sessionStorage.getItem('divjotedu_pending_key_group') || '';
+                // Backward compatibility with the older NT-only pending launch.
                 if (!pendingUrl && sessionStorage.getItem('divjotedu_return_to_nt') === '1') {
                     pendingUrl = 'https://eduvibe-nt.pages.dev/';
                     pendingTitle = 'Next Toppers';
+                    pendingGroup = 'nt';
                     sessionStorage.removeItem('divjotedu_return_to_nt');
                 }
             } catch (error) {}
 
-            if (params.get('unlocked') === '1' && hasAccess() && pendingUrl) {
+            if (params.get('unlocked') === '1' && pendingUrl && (pendingGroup === 'nt' || pendingGroup === 'pw') && hasAccess(pendingGroup)) {
                 try {
                     sessionStorage.removeItem('divjotedu_return_to_url');
                     sessionStorage.removeItem('divjotedu_return_to_title');
+                    sessionStorage.removeItem('divjotedu_pending_key_group');
                 } catch (error) {}
                 history.replaceState({}, '', window.location.pathname);
                 launchPlatform(pendingUrl, pendingTitle);
             }
-
         });
 
     </script>
