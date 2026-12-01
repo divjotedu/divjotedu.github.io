@@ -244,22 +244,6 @@
 
             </div>
 
-            <!-- ADVERTISEMENT -->
-            <div class="w-full flex justify-center mt-8">
-                <div class="min-h-[300px] flex items-start justify-center" aria-label="Advertisement">
-                    <script>
-                        atOptions = {
-                            'key' : '790b74761a570c53fb89297e95aa4cad',
-                            'format' : 'iframe',
-                            'height' : 300,
-                            'width' : 160,
-                            'params' : {}
-                        };
-                    </script>
-                    <script data-cfasync="false" src="https://bicea.org/22/790b74761a570c53fb89297e95aa4cad"></script>
-                </div>
-            </div>
-
         </div>
 
 
@@ -318,7 +302,8 @@
     <!-- ACCESS GATE SCRIPT -->
     <script>
 
-        const VP_GATE_URL = "https://arolinks.com/Wzufos";
+        const NT_GATE_URL = "https://arolinks.com/Wzufos";
+        const PW_GATE_URL = "https://vplink.in/ihYwFh";
         const ACCESS_KEYS = {
             nt: "divjotedu_nt_access_expiry",
             pw: "divjotedu_pw_access_expiry"
@@ -392,7 +377,7 @@
             if (heading) heading.textContent = title + ' Session';
         }
 
-        // NT cards share one key; PW cards share another. Both groups use the same Vplink route.
+        // NT cards share one key; PW cards share another. Each group has its own key-generation route.
         function openPlatform(url, title, group) {
             if (hasAccess(group)) {
                 launchPlatform(url, title);
@@ -403,7 +388,7 @@
                 sessionStorage.setItem('divjotedu_return_to_title', title);
                 sessionStorage.setItem('divjotedu_pending_key_group', group);
             } catch (error) {}
-            window.location.href = VP_GATE_URL;
+            window.location.href = group === 'pw' ? PW_GATE_URL : NT_GATE_URL;
         }
 
         // BACK BUTTON
