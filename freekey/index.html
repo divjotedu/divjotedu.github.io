@@ -17,7 +17,7 @@
     (() => {
       // PW return page: activate only the shared 24-hour PW access group.
       try {
-        const pendingGroup = sessionStorage.getItem('divjotedu_pending_key_group');
+        const pendingGroup = localStorage.getItem('divjotedu_pending_key_group');
         if (pendingGroup !== 'pw') {
           window.location.replace('../');
           return;
