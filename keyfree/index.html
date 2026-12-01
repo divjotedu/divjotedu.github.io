@@ -18,9 +18,12 @@
       // This records a 24-hour visit-based unlock for the selected group.
       // It does not independently verify that an external ad/short-link task was completed.
       try {
-        const group = sessionStorage.getItem('divjotedu_pending_key_group') || 'nt';
-        const key = group === 'pw' ? 'divjotedu_pw_access_expiry' : 'divjotedu_nt_access_expiry';
-        localStorage.setItem(key, String(Date.now() + 24 * 60 * 60 * 1000));
+        const pendingGroup = sessionStorage.getItem('divjotedu_pending_key_group');
+        if (pendingGroup !== 'nt') {
+          window.location.replace('../');
+          return;
+        }
+        localStorage.setItem('divjotedu_nt_access_expiry', String(Date.now() + 24 * 60 * 60 * 1000));
       } catch (error) {}
       window.location.replace('../?unlocked=1');
     })();
