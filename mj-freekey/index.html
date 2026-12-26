@@ -8,12 +8,12 @@
     (()=>{
       try{
         const pendingGroup=localStorage.getItem('divjotedu_pending_key_group');
-        if(pendingGroup!=='mj'){window.location.replace('../');return;}
+        if(pendingGroup!=='mj'){window.location.replace('../../');return;}
         localStorage.setItem('divjotedu_mj_access_expiry',String(Date.now()+24*60*60*1000));
       }catch(e){}
-      window.location.replace('../?unlocked=1');
+      window.location.replace('../../?unlocked=1');
     })();
   </script>
 </head>
-<body><main class="card"><h2>Returning to DIVJOTEDU</h2><div class="loader"></div><p>Activating your Mission Jeet access…</p><p>If you are not redirected, <a href="../?unlocked=1">Continue here</a>.</p></main></body>
+<body><main class="card"><h2>Returning to DIVJOTEDU</h2><div class="loader"></div><p>Activating your Mission Jeet access…</p><p>If you are not redirected, <a href="../../?unlocked=1">Continue here</a>.</p></main></body>
 </html>
